@@ -9,7 +9,6 @@
 **本次作業是實作 Polynomial（多項式） 要求 Polynomial 內部是要用「Circular Linked**
 **Lists with Header Nodes」，也就是說要用環形鏈結串列作為底層儲存資料結構 因此在實**
 **作上總共有五個類別分別是 ChainNode、CircularListWithHeader、ChainIterator、Term 和Polynommial** 
-
 **ChainNode 和 Term 是最基底的資料類別，CircularListWithHeader 是實作在**
 **ChainNode 之上 CircularListWithHeader 內部有 ChainIterator 類別用於環形串列可以有迭**
 **器的功能 Polynomial 是實作在 CircularListWithHeader 之上 CircularListWithHeader 內**

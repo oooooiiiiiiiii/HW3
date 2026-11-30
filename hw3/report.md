@@ -5,28 +5,15 @@
 
 ## 1.解題說明
 <img width="746" height="996" alt="image" src="https://github.com/user-attachments/assets/9dc48e28-9a56-4133-be7e-24cd7e74705b" />
-**使用具標頭節點的環狀鏈結串列（Circular Linked List with Header Node）實作單變數多項式（Polynomial）類別，並搭配可用空間串列（Available-Space List）進行節點回收與記憶體管理，完成輸入輸出多載、複製建構、賦值、解構、加減乘法與代入求值功能**
----
 
-### 1-1.節點與環狀串列結構 (Node & Circular List)
+**本次作業是實作 Polynomial（多項式） 要求 Polynomial 內部是要用「Circular Linked**
+**Lists with Header Nodes」，也就是說要用環形鏈結串列作為底層儲存資料結構 因此在實**
+**作上總共有五個類別分別是 ChainNode、CircularListWithHeader、ChainIterator、Term 和Polynommial** 
 
-**每個多項式項次由一個節點（Node）表示，內部包含三個成員：`int coef`（整數係數）、`int exp`（次方）、`Node* link`（指向下一個節點的指標）**
-**多項式採用「具標頭節點的環狀鏈結串列」儲存非零項，標頭節點的 `exp` 設為 `-1`，其餘非零項依照次方由大到小嚴格遞減排列（$e_1 > e_2 > \dots > e_n$）**
-
----
-
-### 1-2.可用空間串列與運算子實作 (Available-Space List & Operators)
-
-**參考課本 Section 4.5 實作靜態可用空間串列 `av`（Available-Space List），透過 `GetNode()` 與 `RetNode()` 重複利用釋放的節點，在刪除多項式時可直接將整條環狀串列接回 `av`，大幅提升記憶體回收效率**
-**此外實作以下 9 個指定函式：**
-- **(a) `operator>>`：讀取外部格式 $n, c_1, e_1, \dots, c_n, e_n$ 並建立環狀鏈結串列**
-- **(b) `operator<<`：將環狀鏈結串列轉換為外部格式輸出**
-- **(c) `Polynomial(const Polynomial& a)`：複製建構子（深拷貝）**
-- **(d) `operator=(const Polynomial& a)`：賦值運算子（先回收舊串列再深拷貝）**
-- **(e) `~Polynomial()`：解構子（將所有節點歸還至可用空間串列 `av`）**
-- **(f) `operator+` / (g) `operator-` / (h) `operator*`：多項式加法、減法與乘法**
-- **(i) `Evaluate(float x)`：代入浮點數 $x$ 計算多項式的值**
-
+**ChainNode 和 Term 是最基底的資料類別，CircularListWithHeader 是實作在**
+**ChainNode 之上 CircularListWithHeader 內部有 ChainIterator 類別用於環形串列可以有迭**
+**器的功能 Polynomial 是實作在 CircularListWithHeader 之上 CircularListWithHeader 內**
+**部資料是使用 Term 類別**
 ---
 
 ## 2.解題策略

@@ -54,9 +54,9 @@
 ```cpp
 #include <iostream>
 #include <sstream>   // 用來把輸入的多項式字串轉成串流 istringstream 逐項解析
-#include <map>       // 乘法時用來暫存 <指數, 係數> 並自動合併同類項
-#include <ctime>     // 計算各運算花費的時間 clock()
-#include <cstdlib>   // 使用 system("chcp 65001") 解決中文亂碼
+#include <map>       // 乘法時用來暫存 <指數,係數> 並自動合併同類項
+#include <ctime>     // 計算運算花費的時間 clock()
+#include <cstdlib>   // 使用 system("chcp 65001")解決亂碼
 #include <string>
 
 using namespace std;
@@ -102,7 +102,7 @@ private:
         if (!head) return;
         ChainNode<T>* curr = head->next;
         while (curr != head) {
-            ChainNode<T>* nxt = curr->next; // 先記住下一個節點，免得 delete 後斷鏈
+            ChainNode<T>* nxt = curr->next; // 先記住下一個節點 避免 delete 後斷掉
             delete curr;
             curr = nxt;
         }
@@ -112,7 +112,7 @@ private:
 
 public:
     CircularListWithHeader();                                         // 預設建構子
-    CircularListWithHeader(const CircularListWithHeader<T>& other);   // 複製建構子（深拷貝）
+    CircularListWithHeader(const CircularListWithHeader<T>& other);   // 複製建構子
     CircularListWithHeader<T>& operator=(const CircularListWithHeader<T>& other); // 指派運算子
     ~CircularListWithHeader();                                        // 解構子
 
@@ -133,12 +133,12 @@ private:
     ChainNode<T>* current; // 目前迭代器指到的節點
 
 public:
-    ChainIterator(ChainNode<T>* startNode = nullptr); // 建構子，預設指向 nullptr
+    ChainIterator(ChainNode<T>* startNode=nullptr); // 建構子，預設指向 nullptr
 
     T& operator*() const;          // 取值運算子 (*it)：拿到目前節點裡面的 data
     T* operator->() const;         // 箭頭運算子 (it->coef)：方便直接存取 Term 成員
     ChainIterator& operator++();   // 前置遞增 (++it)：往下一格移動
-    ChainIterator operator++(int); // 後置遞增 (it++)：往下一格移動，回傳移動前的位置
+    ChainIterator operator++(int); // 後置遞增 (it++)：往下一格移動 回傳移動前的位置
 
     bool operator!=(const ChainIterator right) const; // 判斷兩個迭代器是不是不同位置
     bool operator==(const ChainIterator right) const; // 判斷兩個迭代器是不是相同位置
@@ -195,7 +195,7 @@ CircularListWithHeader<T>::CircularListWithHeader() {
     head->next = head;
 }
 
-// 複製建構子：重新配置新節點，把 other 的每個節點依序複製過來（深拷貝）
+// 複製建構子：重新配置新節點 把 other 的每個節點依序複製過來（深拷貝）
 template <class T>
 CircularListWithHeader<T>::CircularListWithHeader(const CircularListWithHeader<T>& other) {
     head = new ChainNode<T>();
@@ -210,7 +210,7 @@ CircularListWithHeader<T>::CircularListWithHeader(const CircularListWithHeader<T
     }
 }
 
-// 指派運算子：先清掉原本自己的節點，再把 other 的內容深拷貝過來
+// 指派運算子：先清掉原本自己的節點 再把 other 的內容深拷貝過來
 template <class T>
 CircularListWithHeader<T>&
 CircularListWithHeader<T>::operator=(const CircularListWithHeader<T>& other) {
@@ -250,12 +250,12 @@ void CircularListWithHeader<T>::InsertFront(const T& e) {
     }
 }
 
-// InsertBack：走到目前最後一個節點，把新節點接在它後面並指回 head
+// InsertBack：走到目前最後一個節點 把新節點接在它後面並指回 head
 template <class T>
 void CircularListWithHeader<T>::InsertBack(const T& e) {
     ChainNode<T>* newNode = new ChainNode<T>(e);
     if (head) {
-        newNode->next = head;       // 新節點當尾巴，所以 next 指回 head
+        newNode->next = head;       // 新節點當尾巴 所以 next 指回 head
         ChainNode<T>* last = head;
         while (last->next != head) {
             last = last->next;      // 一路找到目前的最後一顆節點
@@ -268,14 +268,14 @@ void CircularListWithHeader<T>::InsertBack(const T& e) {
     }
 }
 
-// begin()：從標頭節點的下一個開始，這才是第一筆真正的多項式資料
+// begin()：從標頭節點的下一個開始 這才是第一筆真正的多項式資料
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator
 CircularListWithHeader<T>::begin() const {
     return CircularListWithHeader<T>::ChainIterator(head->next);
 }
 
-// end()：回傳指向標頭節點的迭代器，走訪時遇到 head 就停下來
+// end()：回傳指向標頭節點的迭代器 走訪時遇到 head 就停下來
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator
 CircularListWithHeader<T>::end() const {
@@ -283,7 +283,7 @@ CircularListWithHeader<T>::end() const {
 }
 
 // ==========================================
-// 4. Term 類別：代表多項式中的單一項 (係數, 指數)
+// 4. Term 類別：代表多項式中的單一項 (係數 指數)
 // ==========================================
 class Polynomial; // 前向宣告，讓 Term 可以把 Polynomial 設成 friend
 
@@ -334,7 +334,7 @@ Polynomial::Polynomial() : poly() {}
 Polynomial::Polynomial(const Polynomial& a) : poly(a.poly) {}
 
 Polynomial::~Polynomial() {
-    // poly 是物件成員，離開作用域時會自動呼叫 ~CircularListWithHeader() 釋放節點
+    // poly 是物件成員 離開作用域時會自動呼叫 ~CircularListWithHeader() 釋放節點
 }
 
 // 多載輸入運算子 >>：支援直接輸入像 5x^9-3x^8+x-10 這樣的多項式字串
@@ -348,11 +348,11 @@ istream& operator>>(istream& input, Polynomial& p) {
     while (getline(input, s) && s.empty()) {}
     if (!input && s.empty()) return input;
 
-    istringstream sin(s);               // 把整行字串轉成字串串流，方便逐字解析
+    istringstream sin(s);               // 把整行字串轉成字串串流 方便逐字解析
     p.poly = CircularListWithHeader<Term>(); // 清空原本的多項式重新建立
 
     while (sin >> ws && !sin.eof()) {
-        int sign = 1; // 紀錄正負號，方便處理像 -x^2 這種省略係數 1 的寫法
+        int sign = 1; // 紀錄正負號 方便處理像 -x^2 這種省略係數 1 的寫法
 
         if (sin.peek() == '+') {
             sin.ignore(1); // 忽略正號
@@ -371,14 +371,14 @@ istream& operator>>(istream& input, Polynomial& p) {
                 sin >> t_exp;  // 讀取指數
                 p.poly.InsertBack(tmp.Set(static_cast<float>(sign), t_exp));
             } else {
-                // 後面沒接 '^'，代表指數預設是 1
+                // 後面沒接 '^' 代表指數預設是 1
                 p.poly.InsertBack(tmp.Set(static_cast<float>(sign), 1));
             }
         }
-        // 情況 2：有明確寫出係數的標準項或常數項，例如 5x^9、3x、10
+        // 情況 2：有明確寫出係數的標準項或常數項 例如 5x^9、3x、10
         else {
             sin >> t_coef;
-            t_coef *= sign; // 把剛剛讀到的正負號乘回去
+            t_coef *= sign; //把剛剛讀到的正負號乘回去
 
             if (!sin.eof() && (sin.peek() == 'x' || sin.peek() == 'X')) {
                 sin.ignore(1); // 跳過 'x'
@@ -389,13 +389,13 @@ istream& operator>>(istream& input, Polynomial& p) {
                         p.poly.InsertBack(tmp.Set(t_coef, t_exp));
                     }
                 } else {
-                    // 有 x 但沒 '^'，代表一次項
+                    // 有 x 但沒 '^' 代表一次項
                     if (t_coef != 0.0f) {
                         p.poly.InsertBack(tmp.Set(t_coef, 1));
                     }
                 }
             } else {
-                // 後面沒有 x，代表是常數項（指數為 0）
+                // 後面沒有 x 代表是常數項（指數為 0）
                 if (t_coef != 0.0f) {
                     p.poly.InsertBack(tmp.Set(t_coef, 0));
                 }
@@ -414,7 +414,7 @@ ostream& operator<<(ostream& output, const Polynomial& p) {
     }
 
     for (CircularListWithHeader<Term>::ChainIterator i = p.poly.begin(); i != p.poly.end(); i++) {
-        // 不是第一項且係數為正數時，前面補上 "+"
+        // 不是第一項且係數為正數時 前面補上 "+"
         if (i != p.poly.begin() && i->coef > 0) {
             output << "+";
         }
@@ -485,7 +485,7 @@ Polynomial Polynomial::operator+(const Polynomial& b) const {
     return c;
 }
 
-// 多項式減法 -：邏輯跟加法一樣，但遇到 b 的項目要記得變號 (-bi->coef)
+// 多項式減法 -：邏輯跟加法一樣 但遇到 b 的項目要記得變號 (-bi->coef)
 Polynomial Polynomial::operator-(const Polynomial& b) const {
     Polynomial c;
     Term temp;
@@ -515,7 +515,7 @@ Polynomial Polynomial::operator-(const Polynomial& b) const {
         c.poly.InsertBack(temp.Set(ai->coef, ai->exp));
         ai++;
     }
-    // b 剩下的項一樣要記得變號（原本學長這裡漏掉變號，已修正）
+    // b 剩下的項一樣要記得變號
     while (bi != b.poly.end()) {
         c.poly.InsertBack(temp.Set(bi->coef * -1, bi->exp));
         bi++;
@@ -536,15 +536,15 @@ Polynomial Polynomial::operator*(const Polynomial& b) const {
             int t_exp = ai->exp + bi->exp;      // 指數相加
 
             if (data.find(t_exp) == data.end()) {
-                data[t_exp] = t_coef;  // 這個指數還沒出現過，直接新增
+                data[t_exp] = t_coef;  // 這個指數還沒出現過 直接新增
             } else {
-                data[t_exp] += t_coef; // 已經出現過，把係數加上去
+                data[t_exp] += t_coef; // 已經出現過 把係數加上去
             }
         }
     }
 
     // map 會自動照 key（指數）由小到大排序
-    // 所以依序用 InsertFront 塞進串列，最後就會變成指數由大到小
+    // 所以依序用 InsertFront 塞進串列 最後就會變成指數由大到小
     for (auto id = data.begin(); id != data.end(); id++) {
         if (id->second != 0.0f) {
             c.poly.InsertFront(temp.Set(id->second, id->first));
@@ -553,7 +553,7 @@ Polynomial Polynomial::operator*(const Polynomial& b) const {
     return c;
 }
 
-// Evaluate(x)：代入數值 x，計算多項式的值
+// Evaluate(x)：代入數值 x 計算多項式的值
 float Polynomial::Evaluate(float x) const {
     float res = 0.0f;
     CircularListWithHeader<Term>::ChainIterator ai = poly.begin();
@@ -681,8 +681,8 @@ g++ -std=c++17 hw3.cpp -o hw3
 ---
 ## 8.心得
    老實說這次 HW3 剛打開題目跟學長程式碼的時候真的有點看不太懂<br>
-   之前對 class 跟 linked list 本來就只有略懂一點點，這次還一次加上樣板、環狀串列、標頭節點跟迭代器，剛開始看指標指來指去頭真的超痛<br>
+   之前對 class 跟 linked list 本來就只有略懂一點點 這次還一次加上樣板、環狀串列、標頭節點跟迭代器 剛開始看指標有點看不懂<br>
    後來把課本第 4 章翻出來對著圖慢慢看，才搞懂為什麼要多一個 head 節點，也比較理解迭代器其實就是幫我們一格一格走訪串列的工具<br>
-   在整理程式碼的過程中，自己也順便抓出原本程式裡好幾個小 bug，像是減法忘記變號、解構子沒釋放記憶體跟複製建構子沒寫好這些問題<br>
-   跟上次 HW2 用動態陣列比起來，雖然鏈結串列寫起來比較麻煩、指標也比較容易寫錯，但寫完之後對 C++ 物件底層怎麼串資料跟管記憶體真的比以前清楚很多<br>
+   在整理程式碼的過程中 自己也順便抓出原本程式裡好幾個小bug 像是減法忘記變號、解構子沒釋放記憶體跟複製建構子沒寫好這些問題<br>
+   跟上次 HW2 用動態陣列比起來 雖然鏈結串列寫起來比較麻煩、指標也比較容易寫錯 但寫完之後對 C++ 物件底層怎麼串資料跟管記憶體真的比以前清楚很多<br>
 ---

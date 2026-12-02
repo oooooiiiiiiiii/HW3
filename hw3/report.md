@@ -625,11 +625,11 @@ int main() {
 
 * **時間複雜度**:
   * **加法（`operator+`）與減法（`operator-`）**: 參考課本 4.7.2 節的分析 兩個迭代器 `ai`、`bi` 每次迴圈至少有一個會往前移 最多比較與插入 m + n次 雖然這份程式的 `InsertBack` 每次都會從頭找到尾巴（若未維護 `last` 指標會多花走訪時間） 演算法核心合併次數本身為 O(m + n)（如果再補一個 `last` 指標指向尾端 整體就能穩定壓在 O(m + n)）
-  * **乘法（`operator*`）**: 雙層迴圈總共跑 m \times n 次，每次查表與寫入 `std::map` 需要 O(\log k)所以是 O(m \cdot n \cdot \log k) 最後走訪 `map` 並用 `InsertFront` 插入只要 O(k)
-  * **求值（`Evaluate`）**: 逐項用迴圈乘上 x 的次方 時間複雜度約為 O(m \cdot E)
+  * **乘法（`operator*`）**: 雙層迴圈總共跑 m x n 次，每次查表與寫入 `std::map` 需要 O(log k)所以是 O(m x n x log k) 最後走訪 `map` 並用 `InsertFront` 插入只要 O(k)
+  * **求值（`Evaluate`）**: 逐項用迴圈乘上 x 的次方 時間複雜度約為 O(m x E)
 * **空間複雜度**:
   * 加法與減法結果最多有 m + n 個節點 為 O(m + n)
-  * 乘法除了結果串列外 額外開了 `std::map` 暫存乘積項 最壞情況需要 O(m \cdot n) 的空間
+  * 乘法除了結果串列外 額外開了 `std::map` 暫存乘積項 最壞情況需要 O(m x n) 的空間
 ---
 ## 5.測試與驗證
 

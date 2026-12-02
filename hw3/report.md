@@ -106,8 +106,8 @@ private:
             delete curr;
             curr = nxt;
         }
-        delete head;
-        head = nullptr;
+        delete head;  //最後把標頭節點本身也釋放掉
+        head = nullptr; //指標歸零 避免變成懸空指標
     }
 
 public:
@@ -145,22 +145,25 @@ public:
 };
 
 // ---------- ChainIterator 成員函式實作 ----------
-
+// 迭代器建構子：設定起始指向的節點
 template <class T>
 CircularListWithHeader<T>::ChainIterator::ChainIterator(ChainNode<T>* startNode) {
     current = startNode;
 }
 
+// 重載 *：回傳目前節點儲存的資料參考 可直接讀寫內容
 template <class T>
 T& CircularListWithHeader<T>::ChainIterator::operator*() const {
     return current->data;
 }
 
+// 重載 ->：回傳目前節點資料的記憶體位址 方便用 it->coef 存取成員
 template <class T>
 T* CircularListWithHeader<T>::ChainIterator::operator->() const {
     return &current->data;
 }
 
+// 重載前置 ++：先移到下一個節點 再回傳更新後的自己
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator&
 CircularListWithHeader<T>::ChainIterator::operator++() {
@@ -168,6 +171,7 @@ CircularListWithHeader<T>::ChainIterator::operator++() {
     return *this;
 }
 
+// 重載後置 ++：先備份原本的迭代器 移到下一個節點後回傳舊的備份
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator
 CircularListWithHeader<T>::ChainIterator::operator++(int) {
@@ -176,17 +180,21 @@ CircularListWithHeader<T>::ChainIterator::operator++(int) {
     return old;                // 回傳舊的位置
 }
 
+// 重載 !=：比較兩個迭代器是否指向不同節點 常用於 for 迴圈終止條件
 template <class T>
 bool CircularListWithHeader<T>::ChainIterator::operator!=(const ChainIterator right) const {
     return current != right.current;
 }
 
+// 重載 ==：比較兩個迭代器是否指向同一個節點
 template <class T>
 bool CircularListWithHeader<T>::ChainIterator::operator==(const ChainIterator right) const {
     return current == right.current;
 }
 
 // ---------- CircularListWithHeader 成員函式實作 ----------
+
+
 
 // 建構子：建立標頭節點並讓它指向自己 形成空的環形串列
 template <class T>
@@ -198,15 +206,15 @@ CircularListWithHeader<T>::CircularListWithHeader() {
 // 複製建構子：重新配置新節點 把 other 的每個節點依序複製過來
 template <class T>
 CircularListWithHeader<T>::CircularListWithHeader(const CircularListWithHeader<T>& other) {
-    head = new ChainNode<T>();
+    head = new ChainNode<T>(); // 先建立自己的標頭節點
     head->next = head;
-    if (!other.head) return;
+    if (!other.head) return;// 如果來源沒有標頭節點 直接回傳
 
-    ChainNode<T>* tail = head;
+    ChainNode<T>* tail = head; //tail 用來記錄目前新串列的最後一個節點 方便接在後面
     for (ChainNode<T>* curr = other.head->next; curr != other.head; curr = curr->next) {
-        ChainNode<T>* newNode = new ChainNode<T>(curr->data, head);
-        tail->next = newNode;
-        tail = newNode;
+        ChainNode<T>* newNode = new ChainNode<T>(curr->data, head);// 建立新節點並指回標頭
+        tail->next = newNode;// 把新節點接在尾端
+        tail = newNode; // 更新 tail 指標
     }
 }
 
@@ -215,8 +223,8 @@ template <class T>
 CircularListWithHeader<T>&
 CircularListWithHeader<T>::operator=(const CircularListWithHeader<T>& other) {
     if (this != &other) { // 避免自己指派給自己 (a = a)
-        clearNodes();
-        head = new ChainNode<T>();
+        clearNodes(); // 先釋放原本串列的節點
+        head = new ChainNode<T>(); // 重新建立空的標頭節點
         head->next = head;
         if (other.head) {
             ChainNode<T>* tail = head;
@@ -227,7 +235,7 @@ CircularListWithHeader<T>::operator=(const CircularListWithHeader<T>& other) {
             }
         }
     }
-    return *this;
+    return *this; // 回傳自身參考，支援連續指派 (a = b = c)
 }
 
 // 解構子：物件生命週期結束時釋放所有節點

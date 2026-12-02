@@ -27,18 +27,18 @@
 **這份程式把整個架構拆成五個類別來分工合作：**
 1. **`ChainNode<T>`**：鏈結串列最基本的節點 裡面裝資料 `data` 跟指向下一個節點的指標 `next`
 2. **`CircularListWithHeader<T>`**：利用 `ChainNode<T>` 串起來的附頭節點環形串列 負責前端插入（`InsertFront`）、尾端插入（`InsertBack`）跟記憶體管理
-3. **`ChainIterator`**：定義在 `CircularListWithHeader` 裡的迭代器類別，像一根指著目前節點的手指，重載了 `*`、`->`、`++`、`!=`、`==`，讓外層可以直接一格一格走訪串列
+3. **`ChainIterator`**：定義在 `CircularListWithHeader` 裡的迭代器類別 像一根指著目前節點的手指，重載了 `*`、`->`、`++`、`!=`、`==` 讓外層可以直接一格一格走訪串列
 4. **`Term`**：代表多項式裡的其中一項，包含係數 `coef`（`float`）跟指數 `exp`（`int`），並用 `friend` 讓 `Polynomial` 與 `operator<<` 可以直接存取
-5. **`Polynomial`**：多項式本體 裡面包了一條 `CircularListWithHeader<Term> poly`，並實作 `>>`、`<<`、`=`、`+`、`-`、`*` 與 `Evaluate(x)`
+5. **`Polynomial`**：多項式本身 裡面有 `CircularListWithHeader<Term> poly` 並實作 `>>`、`<<`、`=`、`+`、`-`、`*` 與 `Evaluate(x)`
 
 ---
 
 ## 2.解題策略
 
 **1. 參考課本 4.4 與 4.7 節的架構 先建立樣板類別 `ChainNode` 與 `CircularListWithHeader`
-用一個固定的標頭節點 `head` 把串列串成環狀 並寫好 `ChainIterator` 讓後面算多項式時不用一直手動碰指標**
+用標頭節點 `head` 把串列串成環狀 並寫好 `ChainIterator` 讓後面算多項式時不用一直手動碰指標**
 
-**2. 輸入輸出用 `friend` 重載 `operator>>` 和 `operator<<`: 輸入時先用 `getline` 讀整行多項式字串，再丟進 `istringstream` 搭配 `peek()` 偷看下一個字元來拆出係數跟指數；輸出時則根據是不是第一項、係數是不是 1 或 -1、指數是不是 0 或 1 來排版。**
+**2. 輸入輸出用 `friend` 重載 `operator>>` 和 `operator<<`: 輸入時先用 `getline` 讀整行多項式字串 再丟進 `istringstream` 搭配 `peek()` 偷看下一個字元來拆出係數跟指數；輸出時則根據是不是第一項、係數是不是 1 或 -1、指數是不是 0 或 1 來排版**
 
 **3. 加法（`operator+`）跟減法（`operator-`）參考課本 4.7.2 節的雙指標合併思路：用兩個迭代器 `ai`、`bi` 同時從頭開始走 指數大的先塞進結果串列 指數一樣就把係數相加或相減（如果抵銷變 0 就不存） 最後把還沒走完的那一條剩下的項全部接上去**
 
@@ -95,9 +95,9 @@ public:
 template <class T>
 class CircularListWithHeader {
 private:
-    ChainNode<T>* head;  // 指向標頭節點（不存實際資料，作為起點與終點標記）
+    ChainNode<T>* head;  // 指向標頭節點（不存實際資料 作為起點與終點標記）
 
-    // 內部輔助函式：把整條環形串列的節點都 delete 掉，避免記憶體洩漏
+    // 內部輔助函式：把整條環形串列的節點都 delete 掉 避免記憶體洩漏
     void clearNodes() {
         if (!head) return;
         ChainNode<T>* curr = head->next;
@@ -133,7 +133,7 @@ private:
     ChainNode<T>* current; // 目前迭代器指到的節點
 
 public:
-    ChainIterator(ChainNode<T>* startNode=nullptr); // 建構子，預設指向 nullptr
+    ChainIterator(ChainNode<T>* startNode=nullptr); // 建構子 預設指向 nullptr
 
     T& operator*() const;          // 取值運算子 (*it)：拿到目前節點裡面的 data
     T* operator->() const;         // 箭頭運算子 (it->coef)：方便直接存取 Term 成員
@@ -188,14 +188,14 @@ bool CircularListWithHeader<T>::ChainIterator::operator==(const ChainIterator ri
 
 // ---------- CircularListWithHeader 成員函式實作 ----------
 
-// 建構子：建立標頭節點並讓它指向自己，形成空的環形串列
+// 建構子：建立標頭節點並讓它指向自己 形成空的環形串列
 template <class T>
 CircularListWithHeader<T>::CircularListWithHeader() {
     head = new ChainNode<T>();
     head->next = head;
 }
 
-// 複製建構子：重新配置新節點 把 other 的每個節點依序複製過來（深拷貝）
+// 複製建構子：重新配置新節點 把 other 的每個節點依序複製過來
 template <class T>
 CircularListWithHeader<T>::CircularListWithHeader(const CircularListWithHeader<T>& other) {
     head = new ChainNode<T>();
@@ -210,7 +210,7 @@ CircularListWithHeader<T>::CircularListWithHeader(const CircularListWithHeader<T
     }
 }
 
-// 指派運算子：先清掉原本自己的節點 再把 other 的內容深拷貝過來
+// 指派運算子：先清掉原本自己的節點 再把 other 複製過來
 template <class T>
 CircularListWithHeader<T>&
 CircularListWithHeader<T>::operator=(const CircularListWithHeader<T>& other) {
@@ -268,7 +268,7 @@ void CircularListWithHeader<T>::InsertBack(const T& e) {
     }
 }
 
-// begin()：從標頭節點的下一個開始 這才是第一筆真正的多項式資料
+// begin()：從頭節點的下一個開始 這才是第一筆真正的多項式資料
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator
 CircularListWithHeader<T>::begin() const {
@@ -285,7 +285,7 @@ CircularListWithHeader<T>::end() const {
 // ==========================================
 // 4. Term 類別：代表多項式中的單一項 (係數 指數)
 // ==========================================
-class Polynomial; // 前向宣告，讓 Term 可以把 Polynomial 設成 friend
+class Polynomial; // 前向宣告 讓 Term 可以把 Polynomial 設成 friend
 
 class Term {
     friend class Polynomial;
@@ -455,7 +455,7 @@ Polynomial Polynomial::operator+(const Polynomial& b) const {
 
     while (ai != poly.end() && bi != b.poly.end()) {
         if (ai->exp == bi->exp) {
-            // 指數相同：係數相加，不為 0 才存進結果
+            // 指數相同：係數相加 不為 0 才存進結果
             float sum = ai->coef + bi->coef;
             if (sum != 0.0f) {
                 c.poly.InsertBack(temp.Set(sum, ai->exp));
@@ -463,11 +463,11 @@ Polynomial Polynomial::operator+(const Polynomial& b) const {
             ai++;
             bi++;
         } else if (ai->exp < bi->exp) {
-            // b 的指數比較大，先把 b 放進結果，bi 往前走
+            // b 的指數比較大 先把 b 放進結果 bi往前走
             c.poly.InsertBack(temp.Set(bi->coef, bi->exp));
             bi++;
         } else {
-            // a 的指數比較大，先把 a 放進結果，ai 往前走
+            // a 的指數比較大 先把 a 放進結果 ai往前走
             c.poly.InsertBack(temp.Set(ai->coef, ai->exp));
             ai++;
         }
@@ -497,7 +497,7 @@ Polynomial Polynomial::operator-(const Polynomial& b) const {
             c.poly.InsertBack(temp.Set(ai->coef, ai->exp));
             ai++;
         } else if (ai->exp < bi->exp) {
-            // 因為是 a - b，所以 b 單獨出現的項要乘上 -1
+            // 因為是 a - b 所以 b 單獨出現的項要乘上 -1
             c.poly.InsertBack(temp.Set(bi->coef * -1, bi->exp));
             bi++;
         } else {

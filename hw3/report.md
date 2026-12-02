@@ -171,7 +171,7 @@ CircularListWithHeader<T>::ChainIterator::operator++() {
 template <class T>
 typename CircularListWithHeader<T>::ChainIterator
 CircularListWithHeader<T>::ChainIterator::operator++(int) {
-    ChainIterator old = *this; // 先把舊的位置存起來
+    ChainIterator old = *this; // 先把舊的位置存起來 
     current = current->next;   // 再移到下一個節點
     return old;                // 回傳舊的位置
 }
@@ -348,7 +348,7 @@ istream& operator>>(istream& input, Polynomial& p) {
     while (getline(input, s) && s.empty()) {}
     if (!input && s.empty()) return input;
 
-    istringstream sin(s);               // 把整行字串轉成字串串流 方便逐字解析
+    istringstream sin(s);               // 把整行字串轉成字串串流 方便解析
     p.poly = CircularListWithHeader<Term>(); // 清空原本的多項式重新建立
 
     while (sin >> ws && !sin.eof()) {
@@ -650,12 +650,16 @@ g++ -std=c++17 hw3.cpp -o hw3
 ```
 
 <!-- 這裡可以放你的編譯與執行畫面截圖 -->
+
 <!-- <img width="500" alt="image" src="貼上你的執行截圖網址" /> -->
 
 ---
 ## 6.效能量測:
-* **空間容量: （填入你實際量測到的記憶體用量，例如 1.2 MB）**
-* **耗費時間: （填入你實際量測到的執行時間，例如 0.001s）**
+* **使用平台:Paiza.IO**
+<img width="1262" height="1050" alt="image" src="https://github.com/user-attachments/assets/aa64372c-bd8f-420f-92ed-a1a4578f5968" />
+
+* **空間容量:20.5kB**
+* **耗費時間:8微秒**
 ---
 ## 7.申論及開發報告:
 

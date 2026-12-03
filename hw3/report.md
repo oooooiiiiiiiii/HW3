@@ -1,4 +1,4 @@
-# 41443124
+# 41443124 金廷臻
 ---
 ## HW3: Polynomial Class (Circular Linked List with Header)
 ---

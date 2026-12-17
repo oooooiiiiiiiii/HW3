@@ -645,14 +645,10 @@ int main() {
 
 | 測試案例 | 輸入參數 | 預期輸出 | 實際輸出 |
 |----------|--------------|----------|----------|
-| 測試一（基本運算與 HW2 同參數） | `a: 4x^5+3x^3+2x+1`<br>`b: 3x^3+5`<br>`x: 2` | `a+b = 4x^5+6x^3+2x+6`<br>`a-b = 4x^5+2x-4`<br>`a*b = 12x^8+9x^6+20x^5+6x^4+15x^3+10x+5`<br>`a(2) = 157`, `b(2) = 29` | <img width="446" height="239" alt="image" src="https://github.com/user-attachments/assets/7d685c7a-afce-4027-a6b9-a7ad2eea1c05" />
-|
-| 測試二（高次多項式與正負交替） | `a: 3x^9 - 2x^4 + 5`<br>`b: -x^9 + 4x^4 - 1`x: 1` | `a+b = 2x^9+2x^4+4`<br>`a-b = 4x^9-6x^4+6`<br>`a*b=-3x^18+14x^13-8x^9-8x^8+22x^4-5<br>`a(2) = 6`, `b(2) = 2` |<img width="388" height="232" alt="image" src="https://github.com/user-attachments/assets/36d4febc-be65-43e9-ab1d-ca2c5996d266" />
-|
-| 測試三（同次方完全抵銷與負號） | `a: 2x^2+3x`<br>`b: 2x^2+3x`<br>`x: 1` | `a+b = 4x^2+6x`<br>`a-b = 0`<br>`a*b = 4x^4+12x^3+9x^2`<br>`a(1) = 5`, `b(1) = 5` | <img width="308" height="237" alt="image" src="https://github.com/user-attachments/assets/91d05093-c66d-44e2-89e4-2109f6c421df" />
- |
-| 測試四（b 有剩餘低次項的減法） | `a: 3x^3`<br>`b: x^2+5`<br>`x: 2` | `a+b = 3x^3+x^2+5`<br>`a-b = 3x^3-x^2-5`<br>`a*b = 3x^5+15x^3`<br>`a(2) = 24`, `b(2) = 9` |<img width="305" height="231" alt="image" src="https://github.com/user-attachments/assets/f6eb1eee-5e6e-4bf4-b499-ea650a657109" />
-|
+| 測試一（基本運算與 HW2 同參數） | `a: 4x^5+3x^3+2x+1`<br>`b: 3x^3+5`<br>`x: 2` | `a+b = 4x^5+6x^3+2x+6`<br>`a-b = 4x^5+2x-4`<br>`a*b = 12x^8+9x^6+20x^5+6x^4+15x^3+10x+5`<br>`a(2) = 157`, `b(2) = 29` | <img width="446" height="239" alt="image" src="https://github.com/user-attachments/assets/7d685c7a-afce-4027-a6b9-a7ad2eea1c05" />|
+| 測試二（高次多項式與正負交替） | `a: 3x^9 - 2x^4 + 5`<br>`b: -x^9 + 4x^4 - 1`x: 1` | `a+b = 2x^9+2x^4+4`<br>`a-b = 4x^9-6x^4+6`<br>`a*b=-3x^18+14x^13-8x^9-8x^8+22x^4-5<br>`a(2) = 6`, `b(2) = 2` |<img width="388" height="232" alt="image" src="https://github.com/user-attachments/assets/36d4febc-be65-43e9-ab1d-ca2c5996d266" />|
+| 測試三（同次方完全抵銷與負號） | `a: 2x^2+3x`<br>`b: 2x^2+3x`<br>`x: 1` | `a+b = 4x^2+6x`<br>`a-b = 0`<br>`a*b = 4x^4+12x^3+9x^2`<br>`a(1) = 5`, `b(1) = 5` | <img width="308" height="237" alt="image" src="https://github.com/user-attachments/assets/91d05093-c66d-44e2-89e4-2109f6c421df" />|
+| 測試四（b 有剩餘低次項的減法） | `a: 3x^3`<br>`b: x^2+5`<br>`x: 2` | `a+b = 3x^3+x^2+5`<br>`a-b = 3x^3-x^2-5`<br>`a*b = 3x^5+15x^3`<br>`a(2) = 24`, `b(2) = 9` |<img width="305" height="231" alt="image" src="https://github.com/user-attachments/assets/f6eb1eee-5e6e-4bf4-b499-ea650a657109" />|
 
 ### 編譯與執行指令:
 
